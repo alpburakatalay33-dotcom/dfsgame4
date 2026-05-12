@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>MazeX V27.5.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mazex.css">
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>MazeX V27.5.2</h1>
+  <p>Ok tuşlarıyla ilerle · 1000 Sonsuz Seviye</p>
+</div>
+
+<div class="level-selector" id="levelSelector"></div>
+
+<div class="main-layout">
+  <div class="maze-wrap">
+    <div id="maze"></div>
+    <div class="controls">
+      <button class="btn btn-ghost" onclick="startDFS()">⟳ DFS</button>
+      <button class="btn btn-primary" onclick="resetGame()">Başlat</button>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="card">
+      <h3>Bölüm</h3>
+      <div class="level-info">
+        <div class="level-badge">
+          <div class="lb-val" id="lvlNum">1</div>
+          <div class="lb-label">NO</div>
+        </div>
+        <div class="level-badge">
+          <div class="lb-val" id="lvlSize">9×9</div>
+          <div class="lb-label">HARITA</div>
+        </div>
+        <div class="level-badge">
+          <div class="lb-val" id="lvlDiff" style="font-size:12px;">Kolay</div>
+          <div class="lb-label">ZORLUK</div>
+        </div>
+      </div>
+      <div class="progress-wrap" style="margin-top:14px;">
+        <div class="progress-label"><span>İlerleme</span><span id="progText">0 / 1000</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+      </div>
+      <div class="stats-mini">
+        <div>Tamamlanan: <strong id="completedCount">0</strong>/1000</div>
+        <div>Toplam Skor: <strong id="totalScore">0</strong></div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3>Süre</h3>
+      <div id="liveTimer">0.00s</div>
+    </div>
+
+    <div id="statsBox">
+      <div class="stat-row"><span class="sk">Süre</span><span class="sv" id="sTime"></span></div>
+      <div class="stat-row"><span class="sk">Hamle</span><span class="sv" id="sSteps"></span></div>
+      <div class="stat-row"><span class="sk">TPS</span><span class="sv" id="sTPS"></span></div>
+      <div class="stat-row"><span class="sk">Verimlilik</span><span class="sv" id="sEff"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 Top 5</h3>
+      <table class="ranking-table">
+        <thead>
+          <tr><th>#</th><th>Oyuncu</th><th>Süre</th><th>L</th></tr>
+        </thead>
+        <tbody id="rankingBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="admin-panel">
+  <hr style="border-color:var(--border); margin-bottom:12px;">
+  <p>Admin</p>
+  <input type="password" id="adminKey" placeholder="Şifre">
+  <button class="btn btn-danger" style="padding:8px 14px; font-size:11px;" onclick="massDelete()">Sil</button>
+</div>
+
+<script src="mazex.js"></script>
+</body>
+</html>
